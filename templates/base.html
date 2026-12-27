@@ -1,0 +1,144 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CrossFit Park Hill{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="{% url 'core:home' %}" class="brand" aria-label="CrossFit Park Hill Home">
+                <span class="brand-mark">CF</span>
+                <span class="brand-text">CrossFit <strong>Park Hill</strong></span>
+            </a>
+
+            <button
+                type="button"
+                class="nav-toggle"
+                id="navToggle"
+                aria-controls="primaryNav"
+                aria-expanded="false"
+                aria-label="Toggle navigation menu"
+            >
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+            </button>
+
+            <nav class="site-nav" id="primaryNav" aria-label="Main navigation">
+                <ul class="nav-list">
+                    <li>
+                        <a href="{% url 'core:home' %}" class="nav-link{% if request.resolver_match.url_name == 'home' and request.resolver_match.app_name == 'core' %} active{% endif %}">Home</a>
+                    </li>
+                    <li>
+                        <a href="{% url 'core:about' %}" class="nav-link{% if request.resolver_match.url_name == 'about' and request.resolver_match.app_name == 'core' %} active{% endif %}">About</a>
+                    </li>
+                    <li>
+                        <a href="{% url 'classes:list' %}" class="nav-link{% if request.resolver_match.app_name == 'classes' %} active{% endif %}">Classes</a>
+                    </li>
+                    <li>
+                        <a href="{% url 'membership_plans:list' %}" class="nav-link{% if request.resolver_match.app_name == 'membership_plans' %} active{% endif %}">Plans</a>
+                    </li>
+                    <li>
+                        <a href="{% url 'trainers:list' %}" class="nav-link{% if request.resolver_match.app_name == 'trainers' %} active{% endif %}">Trainers</a>
+                    </li>
+                    <li>
+                        <a href="{% url 'core:contact' %}" class="nav-link{% if request.resolver_match.url_name == 'contact' and request.resolver_match.app_name == 'core' %} active{% endif %}">Contact</a>
+                    </li>
+                </ul>
+
+                <div class="nav-auth">
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'accounts:dashboard' %}" class="nav-link{% if request.resolver_match.url_name == 'dashboard' %} active{% endif %}">Dashboard</a>
+                        {% if user.is_staff %}
+                            <a href="{% url 'administration:overview' %}" class="nav-link{% if request.resolver_match.app_name == 'administration' %} active{% endif %}">Staff</a>
+                        {% endif %}
+                        <form action="{% url 'accounts:logout' %}" method="post" class="inline-form">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-outline btn-sm">Log Out</button>
+                        </form>
+                    {% else %}
+                        <a href="{% url 'accounts:login' %}" class="nav-link{% if request.resolver_match.url_name == 'login' %} active{% endif %}">Log In</a>
+                        <a href="{% url 'accounts:register' %}" class="btn btn-primary btn-sm">Join Now</a>
+                    {% endif %}
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="site-main" id="mainContent">
+        {% if messages %}
+            <div class="container messages-wrap" role="status" aria-live="polite">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags|default:'info' }}">
+                        <span>{{ message }}</span>
+                        <button type="button" class="alert-close" aria-label="Dismiss message">&times;</button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <a href="{% url 'core:home' %}" class="brand footer-brand">
+                    <span class="brand-mark">CF</span>
+                    <span class="brand-text">CrossFit <strong>Park Hill</strong></span>
+                </a>
+                <p class="footer-copy">
+                    Strength, conditioning, and community-driven coaching built for every athlete.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h3 class="footer-heading">Explore</h3>
+                <ul class="footer-links">
+                    <li><a href="{% url 'core:home' %}">Home</a></li>
+                    <li><a href="{% url 'core:about' %}">About Us</a></li>
+                    <li><a href="{% url 'classes:list' %}">Classes</a></li>
+                    <li><a href="{% url 'membership_plans:list' %}">Membership Plans</a></li>
+                    <li><a href="{% url 'trainers:list' %}">Trainers</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3 class="footer-heading">Member Access</h3>
+                <ul class="footer-links">
+                    {% if user.is_authenticated %}
+                        <li><a href="{% url 'accounts:dashboard' %}">Dashboard</a></li>
+                        <li><a href="{% url 'members:profile' %}">Member Profile</a></li>
+                        <li><a href="{% url 'reservations:list' %}">Reservations</a></li>
+                        <li><a href="{% url 'attendance:list' %}">Attendance</a></li>
+                    {% else %}
+                        <li><a href="{% url 'accounts:login' %}">Member Login</a></li>
+                        <li><a href="{% url 'accounts:register' %}">Create Account</a></li>
+                    {% endif %}
+                    <li><a href="{% url 'core:contact' %}">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3 class="footer-heading">Hours &amp; Location</h3>
+                <p class="footer-meta">Mon–Fri: 5:30 AM – 8:30 PM</p>
+                <p class="footer-meta">Sat: 7:00 AM – 2:00 PM</p>
+                <p class="footer-meta">Sun: Open Gym 9:00 AM – 12:00 PM</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; {% now "Y" %} CrossFit Park Hill. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/main.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

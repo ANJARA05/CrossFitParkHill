@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}About | CrossFit Park Hill{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>About CrossFit Park Hill</h1>
+        <p>Built on smart coaching, scalable programming, and a community that shows up for one another.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container grid-2">
+        <article class="card">
+            <h2>Our Mission</h2>
+            <p>
+                At CrossFit Park Hill, our mission is to make functional fitness approachable, safe, and rewarding for everyone—whether you are stepping into a gym for the first time or preparing for competition.
+            </p>
+            <p>
+                Every workout is intentionally programmed to develop strength, endurance, mobility, and confidence over the long term.
+            </p>
+        </article>
+
+        <article class="card">
+            <h2>What We Offer</h2>
+            <ul class="info-list">
+                <li><strong>Daily Coach-Led Classes:</strong> Structured warm-ups, skill work, and conditioning.</li>
+                <li><strong>Certified Coaching Team:</strong> Hands-on guidance tailored to your ability level.</li>
+                <li><strong>Simple Membership Options:</strong> Transparent plans with no guesswork.</li>
+                <li><strong>Member Portal:</strong> Track your profile, reservations, and attendance history.</li>
+            </ul>
+        </article>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-header">
+            <h2>Meet the Team &amp; Programs</h2>
+            <p>Explore the people and schedule behind CrossFit Park Hill.</p>
+        </div>
+        <div class="grid-3">
+            <article class="card">
+                <h3>Our Trainers</h3>
+                <p>Experienced coaches dedicated to helping you move well and stay injury-free.</p>
+                <a href="{% url 'trainers:list' %}" class="btn btn-secondary btn-sm mt-2">View Trainers</a>
+            </article>
+            <article class="card">
+                <h3>Our Classes</h3>
+                <p>Find daily training times that fit seamlessly into your morning or evening routine.</p>
+                <a href="{% url 'classes:list' %}" class="btn btn-secondary btn-sm mt-2">Browse Classes</a>
+            </article>
+            <article class="card">
+                <h3>Get in Touch</h3>
+                <p>Have a question about getting started or visiting our gym? Send us a message anytime.</p>
+                <a href="{% url 'core:contact' %}" class="btn btn-primary btn-sm mt-2">Contact Us</a>
+            </article>
+        </div>
+    </div>
+</section>
+{% endblock %}

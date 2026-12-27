@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}Member Profile | CrossFit Park Hill{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Member Profile</h1>
+        <p>Manage your contact and emergency information.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container grid-2">
+        <div class="card form-card">
+            <h2>Update Contact Details</h2>
+            <form method="post" novalidate>
+                {% csrf_token %}
+                {% if form.non_field_errors %}
+                    {{ form.non_field_errors }}
+                {% endif %}
+
+                {% for field in form %}
+                    <div class="form-group{% if field.errors %} has-error{% endif %}">
+                        <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+                        {{ field }}
+                        {{ field.errors }}
+                    </div>
+                {% endfor %}
+
+                <div class="btn-row">
+                    <button type="submit" class="btn btn-primary">Save Profile</button>
+                    <a href="{% url 'accounts:dashboard' %}" class="btn btn-secondary">Back to Dashboard</a>
+                </div>
+            </form>
+        </div>
+
+        <aside class="card">
+            <h2>Account Summary</h2>
+            <ul class="info-list">
+                <li><strong>Username:</strong> {{ user.username }}</li>
+                <li><strong>Name:</strong> {{ user.get_full_name|default:"Not provided" }}</li>
+                <li><strong>Email:</strong> {{ user.email|default:"Not provided" }}</li>
+                <li><strong>Joined:</strong> {{ profile.joined_date }}</li>
+                <li><strong>Status:</strong> {% if profile.is_active %}Active{% else %}Inactive{% endif %}</li>
+            </ul>
+        </aside>
+    </div>
+</section>
+{% endblock %}

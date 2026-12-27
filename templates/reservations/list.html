@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Reservations | CrossFit Park Hill{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>My Reservations</h1>
+        <p>Upcoming and past class reservations linked to your account.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        {% if reservations %}
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Class</th>
+                            <th>Date</th>
+                            <th>Coach</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for reservation in reservations %}
+                            <tr>
+                                <td><strong>{{ reservation.gym_class.title }}</strong></td>
+                                <td>{{ reservation.reserved_for_date }}</td>
+                                <td>{{ reservation.gym_class.trainer.full_name|default:"TBA" }}</td>
+                                <td><span class="status-pill status-{{ reservation.status }}">{{ reservation.get_status_display }}</span></td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <h3>No Reservations Yet</h3>
+                <p>You do not have any class reservations on record yet.</p>
+                <a href="{% url 'classes:list' %}" class="btn btn-secondary btn-sm mt-2">Browse Classes</a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

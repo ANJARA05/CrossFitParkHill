@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Attendance | CrossFit Park Hill{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>My Attendance</h1>
+        <p>Attendance history recorded for your classes.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        {% if records %}
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Class</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for record in records %}
+                            <tr>
+                                <td><strong>{{ record.gym_class.title }}</strong></td>
+                                <td>{{ record.attended_on }}</td>
+                                <td><span class="status-pill status-{{ record.status }}">{{ record.get_status_display }}</span></td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <h3>No Attendance Records Yet</h3>
+                <p>Your recorded class attendance will appear here once sessions are logged.</p>
+                <a href="{% url 'accounts:dashboard' %}" class="btn btn-secondary btn-sm mt-2">Back to Dashboard</a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

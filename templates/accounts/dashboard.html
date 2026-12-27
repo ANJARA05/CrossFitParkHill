@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | CrossFit Park Hill{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Welcome, {{ user.first_name|default:user.username }}</h1>
+        <p>Your CrossFit Park Hill member overview.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="grid-3">
+            <article class="kpi-card">
+                <div class="kpi-label">Membership Status</div>
+                <div class="kpi-value">{% if profile.is_active %}Active{% else %}Inactive{% endif %}</div>
+                <p class="text-muted mt-1">Joined {{ profile.joined_date }}</p>
+            </article>
+            <article class="kpi-card">
+                <div class="kpi-label">Reservations</div>
+                <div class="kpi-value">{{ reservation_count }}</div>
+                <a href="{% url 'reservations:list' %}" class="mt-1" style="display: inline-block;">View reservations &rarr;</a>
+            </article>
+            <article class="kpi-card">
+                <div class="kpi-label">Attendance Records</div>
+                <div class="kpi-value">{{ attendance_count }}</div>
+                <a href="{% url 'attendance:list' %}" class="mt-1" style="display: inline-block;">View attendance &rarr;</a>
+            </article>
+        </div>
+
+        <div class="grid-2 mt-3">
+            <article class="card">
+                <h3>Member Profile</h3>
+                <p>Keep your phone number and emergency contact details up to date.</p>
+                <a href="{% url 'members:profile' %}" class="btn btn-secondary btn-sm mt-2">Manage Profile</a>
+            </article>
+            {% if user.is_staff %}
+                <article class="card">
+                    <h3>Staff Administration</h3>
+                    <p>View gym-wide counts and recent contact inquiries.</p>
+                    <a href="{% url 'administration:overview' %}" class="btn btn-primary btn-sm mt-2">Open Overview</a>
+                </article>
+            {% else %}
+                <article class="card">
+                    <h3>Explore Schedule</h3>
+                    <p>Browse available classes, coaches, and membership plans.</p>
+                    <a href="{% url 'classes:list' %}" class="btn btn-primary btn-sm mt-2">View Classes</a>
+                </article>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

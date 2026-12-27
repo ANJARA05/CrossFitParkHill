@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}Classes | CrossFit Park Hill{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Class Schedule</h1>
+        <p>Structured, coach-led sessions offered throughout the week.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        {% if classes %}
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Class</th>
+                            <th>Day</th>
+                            <th>Time</th>
+                            <th>Duration</th>
+                            <th>Coach</th>
+                            <th>Capacity</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for gym_class in classes %}
+                            <tr>
+                                <td><strong>{{ gym_class.title }}</strong></td>
+                                <td>{{ gym_class.day_of_week }}</td>
+                                <td>{{ gym_class.start_time|time:"g:i A" }}</td>
+                                <td>{{ gym_class.duration_minutes }} min</td>
+                                <td>{{ gym_class.trainer.full_name|default:"TBA" }}</td>
+                                <td>{{ gym_class.capacity }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <h3>Class Schedule Coming Soon</h3>
+                <p>No classes are published yet. Administrators can add classes through Django Admin.</p>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

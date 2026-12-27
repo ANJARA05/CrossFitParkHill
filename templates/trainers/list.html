@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}Trainers | CrossFit Park Hill{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Our Trainers</h1>
+        <p>Certified coaches focused on proper movement, smart progression, and lasting motivation.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        {% if trainers %}
+            <div class="grid-3">
+                {% for trainer in trainers %}
+                    <article class="card">
+                        <span class="card-badge">{{ trainer.specialty }}</span>
+                        <h3>{{ trainer.full_name }}</h3>
+                        <p>{{ trainer.bio|default:"Dedicated CrossFit coach supporting athletes of all experience levels." }}</p>
+                        <p class="text-muted mt-1">{{ trainer.email }}</p>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <h3>Coaching Roster Coming Soon</h3>
+                <p>No trainers are published yet. Administrators can add trainer profiles through Django Admin.</p>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

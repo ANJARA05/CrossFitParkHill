@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact | CrossFit Park Hill{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Contact Us</h1>
+        <p>Questions about memberships, classes, or drop-in visits? Send us a message and our team will respond promptly.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container grid-2">
+        <div class="card form-card">
+            <h2>Send a Message</h2>
+            <form method="post" novalidate>
+                {% csrf_token %}
+                {% if form.non_field_errors %}
+                    {{ form.non_field_errors }}
+                {% endif %}
+
+                {% for field in form %}
+                    <div class="form-group{% if field.errors %} has-error{% endif %}">
+                        <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.help_text %}
+                            <span class="form-help">{{ field.help_text }}</span>
+                        {% endif %}
+                        {{ field.errors }}
+                    </div>
+                {% endfor %}
+
+                <button type="submit" class="btn btn-primary">Send Message</button>
+            </form>
+        </div>
+
+        <aside class="card">
+            <h2>Gym Information</h2>
+            <ul class="info-list">
+                <li>
+                    <strong>Email</strong>
+                    <div class="text-muted">info@crossfitparkhill.example</div>
+                </li>
+                <li>
+                    <strong>Phone</strong>
+                    <div class="text-muted">(555) 204-8890</div>
+                </li>
+                <li>
+                    <strong>Address</strong>
+                    <div class="text-muted">Park Hill Training Facility</div>
+                </li>
+                <li>
+                    <strong>Hours</strong>
+                    <div class="text-muted">Mon–Fri: 5:30 AM – 8:30 PM</div>
+                    <div class="text-muted">Sat: 7:00 AM – 2:00 PM</div>
+                    <div class="text-muted">Sun: Open Gym 9:00 AM – 12:00 PM</div>
+                </li>
+            </ul>
+        </aside>
+    </div>
+</section>
+{% endblock %}

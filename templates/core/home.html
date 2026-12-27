@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block title %}Home | CrossFit Park Hill{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container hero-grid">
+        <div>
+            <span class="hero-eyebrow">Community &bull; Strength &bull; Conditioning</span>
+            <h1>Train Hard. Move Better. Build Lasting Strength.</h1>
+            <p class="hero-subtitle">
+                Welcome to CrossFit Park Hill—a coach-led gym built to support every fitness level through structured classes, expert trainers, and a welcoming community.
+            </p>
+            <div class="hero-actions">
+                <a href="{% url 'accounts:register' %}" class="btn btn-primary">Join the Gym</a>
+                <a href="{% url 'classes:list' %}" class="btn btn-outline">View Classes</a>
+                <a href="{% url 'core:contact' %}" class="btn btn-outline">Contact Us</a>
+            </div>
+        </div>
+
+        <div class="hero-stats-card" aria-label="Gym snapshot">
+            <div class="stat-item">
+                <span class="stat-value">{{ class_count }}</span>
+                <span class="stat-label">Active Classes</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value">{{ trainer_count }}</span>
+                <span class="stat-label">Coaches</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value">{{ plan_count }}</span>
+                <span class="stat-label">Membership Plans</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value">7 Days</span>
+                <span class="stat-label">Open Weekly</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Why Train at CrossFit Park Hill?</h2>
+            <p>Everything you need to stay consistent, measure progress, and enjoy every workout.</p>
+        </div>
+        <div class="grid-3">
+            <article class="card">
+                <span class="card-badge">Coaching</span>
+                <h3>Expert-Led Sessions</h3>
+                <p>Every class is led by certified coaches focused on safe mechanics, proper scaling, and measurable results.</p>
+            </article>
+            <article class="card">
+                <span class="card-badge">Flexibility</span>
+                <h3>Structured Scheduling</h3>
+                <p>Browse classes, pick a membership plan that fits your goals, and manage reservations and attendance in one place.</p>
+            </article>
+            <article class="card">
+                <span class="card-badge">Community</span>
+                <h3>Supportive Atmosphere</h3>
+                <p>Train alongside neighbors and athletes who motivate each other from warm-up to final rep.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container">
+        <div class="cta-band">
+            <div>
+                <h2>Ready to Get Started?</h2>
+                <p>Reach out to our team with questions or explore our membership options today.</p>
+            </div>
+            <div class="hero-actions">
+                <a href="{% url 'membership_plans:list' %}" class="btn btn-primary">Explore Plans</a>
+                <a href="{% url 'core:about' %}" class="btn btn-outline">Learn More</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
