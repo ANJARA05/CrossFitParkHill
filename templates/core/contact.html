@@ -6,7 +6,7 @@
 <section class="page-header">
     <div class="container">
         <h1>Contact Us</h1>
-        <p>Questions about memberships, classes, or drop-in visits? Send us a message and our team will respond promptly.</p>
+        <p>Questions about memberships, classes, or fitness programs? Send us a message and our team will follow up.</p>
     </div>
 </section>
 
@@ -14,7 +14,8 @@
     <div class="container grid-2">
         <div class="card form-card">
             <h2>Send a Message</h2>
-            <form method="post" novalidate>
+            <p class="text-muted">All fields are required. Please provide a valid email address so we can reply.</p>
+            <form method="post" novalidate class="mt-2">
                 {% csrf_token %}
                 {% if form.non_field_errors %}
                     {{ form.non_field_errors }}
@@ -36,27 +37,33 @@
         </div>
 
         <aside class="card">
-            <h2>Gym Information</h2>
-            <ul class="info-list">
+            <h2>Gym Contact Information</h2>
+            <p class="placeholder-note">
+                Placeholder details shown below &mdash; replace with official CrossFit Park Hill contact information before launch.
+            </p>
+            <ul class="info-list mt-2">
                 <li>
                     <strong>Email</strong>
-                    <div class="text-muted">info@crossfitparkhill.example</div>
+                    <div class="text-muted">info@crossfitparkhill.example <em>(placeholder)</em></div>
                 </li>
                 <li>
                     <strong>Phone</strong>
-                    <div class="text-muted">(555) 204-8890</div>
+                    <div class="text-muted">[Phone number &mdash; editable placeholder]</div>
                 </li>
                 <li>
                     <strong>Address</strong>
-                    <div class="text-muted">Park Hill Training Facility</div>
+                    <div class="text-muted">[Street address &amp; city &mdash; editable placeholder]</div>
                 </li>
                 <li>
-                    <strong>Hours</strong>
-                    <div class="text-muted">Mon–Fri: 5:30 AM – 8:30 PM</div>
-                    <div class="text-muted">Sat: 7:00 AM – 2:00 PM</div>
-                    <div class="text-muted">Sun: Open Gym 9:00 AM – 12:00 PM</div>
+                    <strong>Opening Hours</strong>
+                    <div class="text-muted">[Opening hours &mdash; editable placeholder]</div>
                 </li>
             </ul>
+
+            <div class="mt-3 btn-row">
+                <a href="{% url 'classes:list' %}" class="btn btn-secondary btn-sm">Class Timetable</a>
+                <a href="{% url 'membership_plans:list' %}" class="btn btn-secondary btn-sm">Membership</a>
+            </div>
         </aside>
     </div>
 </section>

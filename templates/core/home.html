@@ -9,12 +9,12 @@
             <span class="hero-eyebrow">Community &bull; Strength &bull; Conditioning</span>
             <h1>Train Hard. Move Better. Build Lasting Strength.</h1>
             <p class="hero-subtitle">
-                Welcome to CrossFit Park Hill—a coach-led gym built to support every fitness level through structured classes, expert trainers, and a welcoming community.
+                Welcome to CrossFit Park Hill&mdash;a coach-led gym supporting every fitness level through structured programs, weekly classes, and a welcoming training community.
             </p>
             <div class="hero-actions">
                 <a href="{% url 'accounts:register' %}" class="btn btn-primary">Join the Gym</a>
-                <a href="{% url 'classes:list' %}" class="btn btn-outline">View Classes</a>
-                <a href="{% url 'core:contact' %}" class="btn btn-outline">Contact Us</a>
+                <a href="{% url 'core:programs' %}" class="btn btn-outline">Fitness Programs</a>
+                <a href="{% url 'classes:list' %}" class="btn btn-outline">Class Timetable</a>
             </div>
         </div>
 
@@ -25,15 +25,15 @@
             </div>
             <div class="stat-item">
                 <span class="stat-value">{{ trainer_count }}</span>
-                <span class="stat-label">Coaches</span>
+                <span class="stat-label">Active Trainers</span>
             </div>
             <div class="stat-item">
                 <span class="stat-value">{{ plan_count }}</span>
                 <span class="stat-label">Membership Plans</span>
             </div>
             <div class="stat-item">
-                <span class="stat-value">7 Days</span>
-                <span class="stat-label">Open Weekly</span>
+                <span class="stat-value">6</span>
+                <span class="stat-label">Program Areas</span>
             </div>
         </div>
     </div>
@@ -41,40 +41,174 @@
 
 <section class="section">
     <div class="container">
-        <div class="section-header">
-            <h2>Why Train at CrossFit Park Hill?</h2>
-            <p>Everything you need to stay consistent, measure progress, and enjoy every workout.</p>
+        <div class="section-header section-header-row">
+            <div>
+                <h2>Fitness Program Highlights</h2>
+                <p>Structured training options designed to support strength, endurance, mobility, and consistency.</p>
+            </div>
+            <a href="{% url 'core:programs' %}" class="btn btn-secondary btn-sm">View All Programs</a>
         </div>
         <div class="grid-3">
-            <article class="card">
-                <span class="card-badge">Coaching</span>
-                <h3>Expert-Led Sessions</h3>
-                <p>Every class is led by certified coaches focused on safe mechanics, proper scaling, and measurable results.</p>
-            </article>
-            <article class="card">
-                <span class="card-badge">Flexibility</span>
-                <h3>Structured Scheduling</h3>
-                <p>Browse classes, pick a membership plan that fits your goals, and manage reservations and attendance in one place.</p>
-            </article>
-            <article class="card">
-                <span class="card-badge">Community</span>
-                <h3>Supportive Atmosphere</h3>
-                <p>Train alongside neighbors and athletes who motivate each other from warm-up to final rep.</p>
-            </article>
+            {% for program in program_highlights %}
+                <article class="card card-stack">
+                    <span class="card-badge">{{ program.category }}</span>
+                    <h3>{{ program.name }}</h3>
+                    <p>{{ program.description }}</p>
+                    <div class="card-footer-actions">
+                        <a href="{% url 'core:programs' %}#{{ program.slug }}" class="text-link">Explore program &rarr;</a>
+                    </div>
+                </article>
+            {% endfor %}
         </div>
     </div>
 </section>
 
 <section class="section section-alt">
     <div class="container">
+        <div class="section-header section-header-row">
+            <div>
+                <h2>Class Timetable Preview</h2>
+                <p>Active weekly sessions scheduled across CrossFit Park Hill.</p>
+            </div>
+            <a href="{% url 'classes:list' %}" class="btn btn-secondary btn-sm">Full Timetable</a>
+        </div>
+
+        {% if timetable_preview %}
+            <div class="timetable-desktop">
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Class</th>
+                                <th>Day</th>
+                                <th>Time</th>
+                                <th>Duration</th>
+                                <th>Coach</th>
+                                <th>Seats Available</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for gym_class in timetable_preview %}
+                                <tr>
+                                    <td><strong>{{ gym_class.title }}</strong></td>
+                                    <td>{{ gym_class.day_of_week }}</td>
+                                    <td>{{ gym_class.start_time|time:"g:i A" }}</td>
+                                    <td>{{ gym_class.duration_minutes }} min</td>
+                                    <td>{{ gym_class.trainer.full_name|default:"TBA" }}</td>
+                                    <td>{{ gym_class.available_seats }} / {{ gym_class.capacity }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="timetable-mobile">
+                {% for gym_class in timetable_preview %}
+                    <article class="card">
+                        <div class="timetable-card-head">
+                            <h3>{{ gym_class.title }}</h3>
+                            <span class="status-pill status-confirmed">Active</span>
+                        </div>
+                        <ul class="meta-list">
+                            <li><strong>Day:</strong> {{ gym_class.day_of_week }}</li>
+                            <li><strong>Time:</strong> {{ gym_class.start_time|time:"g:i A" }} ({{ gym_class.duration_minutes }} min)</li>
+                            <li><strong>Coach:</strong> {{ gym_class.trainer.full_name|default:"TBA" }}</li>
+                            <li><strong>Seats Available:</strong> {{ gym_class.available_seats }} / {{ gym_class.capacity }}</li>
+                        </ul>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <h3>Class Schedule Coming Soon</h3>
+                <p>No active classes are published yet. Administrators can add classes through Django Admin.</p>
+                <a href="{% url 'core:contact' %}" class="btn btn-secondary btn-sm mt-2">Ask About Schedule</a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-header section-header-row">
+            <div>
+                <h2>Featured Trainers</h2>
+                <p>Meet the coaching team guiding sessions at CrossFit Park Hill.</p>
+            </div>
+            <a href="{% url 'trainers:list' %}" class="btn btn-secondary btn-sm">All Trainers</a>
+        </div>
+
+        {% if featured_trainers %}
+            <div class="grid-3">
+                {% for trainer in featured_trainers %}
+                    <article class="card card-stack">
+                        <div class="trainer-header">
+                            <span class="trainer-avatar" aria-hidden="true">{{ trainer.full_name|slice:":1"|upper }}</span>
+                            <div>
+                                <span class="card-badge">{{ trainer.specialty }}</span>
+                                <h3 class="trainer-name">{{ trainer.full_name }}</h3>
+                            </div>
+                        </div>
+                        <p>{{ trainer.bio|default:"No biography has been published yet." }}</p>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <h3>Coaching Roster Coming Soon</h3>
+                <p>No active trainer profiles are published yet. Administrators can add trainers through Django Admin.</p>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-header section-header-row">
+            <div>
+                <h2>Membership Highlights</h2>
+                <p>Active plans published by CrossFit Park Hill.</p>
+            </div>
+            <a href="{% url 'membership_plans:list' %}" class="btn btn-secondary btn-sm">View Membership</a>
+        </div>
+
+        {% if featured_plans %}
+            <div class="grid-3">
+                {% for plan in featured_plans %}
+                    <article class="card card-stack">
+                        <span class="card-badge">{{ plan.duration_days }} Days</span>
+                        <h3>{{ plan.name }}</h3>
+                        <div class="price-tag">${{ plan.price }} <span>/ {{ plan.duration_days }} days</span></div>
+                        <p>{{ plan.description }}</p>
+                        <div class="card-footer-actions">
+                            <a href="{% url 'accounts:register' %}" class="btn btn-primary btn-sm">Register</a>
+                            <a href="{% url 'membership_plans:list' %}" class="btn btn-secondary btn-sm">Details</a>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <h3>Membership Plans Coming Soon</h3>
+                <p>No active membership plans are published yet. Contact us for current availability.</p>
+                <a href="{% url 'core:contact' %}" class="btn btn-primary btn-sm mt-2">Contact Us</a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
         <div class="cta-band">
             <div>
                 <h2>Ready to Get Started?</h2>
-                <p>Reach out to our team with questions or explore our membership options today.</p>
+                <p>Create your account, browse classes, or reach out with questions about joining CrossFit Park Hill.</p>
+                <p class="cta-meta">Email: info@crossfitparkhill.example &bull; [Address &amp; Phone &mdash; editable placeholders]</p>
             </div>
             <div class="hero-actions">
-                <a href="{% url 'membership_plans:list' %}" class="btn btn-primary">Explore Plans</a>
-                <a href="{% url 'core:about' %}" class="btn btn-outline">Learn More</a>
+                <a href="{% url 'accounts:register' %}" class="btn btn-primary">Create Account</a>
+                <a href="{% url 'core:contact' %}" class="btn btn-outline">Contact Us</a>
             </div>
         </div>
     </div>

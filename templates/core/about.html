@@ -6,29 +6,29 @@
 <section class="page-header">
     <div class="container">
         <h1>About CrossFit Park Hill</h1>
-        <p>Built on smart coaching, scalable programming, and a community that shows up for one another.</p>
+        <p>A coach-led fitness gym centered on practical strength, sustainable conditioning, and a welcoming training community.</p>
     </div>
 </section>
 
 <section class="section">
     <div class="container grid-2">
         <article class="card">
-            <h2>Our Mission</h2>
+            <span class="card-badge">Introduction</span>
+            <h2>Who We Are</h2>
             <p>
-                At CrossFit Park Hill, our mission is to make functional fitness approachable, safe, and rewarding for everyone—whether you are stepping into a gym for the first time or preparing for competition.
+                CrossFit Park Hill is designed as a structured training space where members of varying backgrounds can work on strength, conditioning, and movement quality together.
             </p>
             <p>
-                Every workout is intentionally programmed to develop strength, endurance, mobility, and confidence over the long term.
+                Rather than leaving members to train alone without guidance, our approach emphasizes organized sessions, clear progression, and consistent coaching support.
             </p>
         </article>
 
         <article class="card">
-            <h2>What We Offer</h2>
+            <span class="card-badge">Mission &amp; Vision</span>
+            <h2>Purpose &amp; Direction</h2>
             <ul class="info-list">
-                <li><strong>Daily Coach-Led Classes:</strong> Structured warm-ups, skill work, and conditioning.</li>
-                <li><strong>Certified Coaching Team:</strong> Hands-on guidance tailored to your ability level.</li>
-                <li><strong>Simple Membership Options:</strong> Transparent plans with no guesswork.</li>
-                <li><strong>Member Portal:</strong> Track your profile, reservations, and attendance history.</li>
+                <li><strong>Mission:</strong> Deliver approachable, coach-led functional training that helps members build strength, stamina, and healthy exercise habits safely.</li>
+                <li><strong>Vision:</strong> Foster an inclusive local fitness community where every member can track progress consistently and feel supported over the long term.</li>
             </ul>
         </article>
     </div>
@@ -37,24 +37,56 @@
 <section class="section section-alt">
     <div class="container">
         <div class="section-header">
-            <h2>Meet the Team &amp; Programs</h2>
-            <p>Explore the people and schedule behind CrossFit Park Hill.</p>
+            <h2>Fitness Philosophy &amp; Environment</h2>
+            <p>Core principles that guide how sessions are structured across our gym.</p>
         </div>
         <div class="grid-3">
             <article class="card">
-                <h3>Our Trainers</h3>
-                <p>Experienced coaches dedicated to helping you move well and stay injury-free.</p>
-                <a href="{% url 'trainers:list' %}" class="btn btn-secondary btn-sm mt-2">View Trainers</a>
+                <span class="card-badge">Philosophy</span>
+                <h3>Mechanics Before Intensity</h3>
+                <p>Sessions focus on safe, repeatable movement patterns first, then scale intensity and load appropriately for each individual.</p>
             </article>
             <article class="card">
-                <h3>Our Classes</h3>
-                <p>Find daily training times that fit seamlessly into your morning or evening routine.</p>
-                <a href="{% url 'classes:list' %}" class="btn btn-secondary btn-sm mt-2">Browse Classes</a>
+                <span class="card-badge">Environment</span>
+                <h3>Welcoming Training Culture</h3>
+                <p>Group sessions encourage accountability, mutual respect, and steady progress for beginners and experienced members alike.</p>
             </article>
             <article class="card">
+                <span class="card-badge">Facilities</span>
+                <h3>Functional Training Space</h3>
+                <p>Planned around open floor workouts, strength stations, conditioning equipment, and warm-up/mobility areas. [Specific equipment list &mdash; editable placeholder]</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Explore CrossFit Park Hill</h2>
+            <p>Review our programs, weekly schedule, coaching team, and membership options.</p>
+        </div>
+        <div class="grid-3">
+            <article class="card card-stack">
+                <h3>Fitness Programs</h3>
+                <p>Explore our six core training focus areas including strength, cardio, CrossFit, and personal training.</p>
+                <div class="card-footer-actions">
+                    <a href="{% url 'core:programs' %}" class="btn btn-secondary btn-sm">View Programs</a>
+                </div>
+            </article>
+            <article class="card card-stack">
+                <h3>Class Timetable</h3>
+                <p>See active weekly classes, session durations, assigned coaches, and seat availability.</p>
+                <div class="card-footer-actions">
+                    <a href="{% url 'classes:list' %}" class="btn btn-secondary btn-sm">View Timetable</a>
+                </div>
+            </article>
+            <article class="card card-stack">
                 <h3>Get in Touch</h3>
-                <p>Have a question about getting started or visiting our gym? Send us a message anytime.</p>
-                <a href="{% url 'core:contact' %}" class="btn btn-primary btn-sm mt-2">Contact Us</a>
+                <p>Have a question about programs, schedules, or membership options? Send us a message anytime.</p>
+                <div class="card-footer-actions">
+                    <a href="{% url 'core:contact' %}" class="btn btn-primary btn-sm">Contact Us</a>
+                </div>
             </article>
         </div>
     </div>

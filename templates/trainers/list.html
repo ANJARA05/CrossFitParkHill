@@ -6,7 +6,7 @@
 <section class="page-header">
     <div class="container">
         <h1>Our Trainers</h1>
-        <p>Certified coaches focused on proper movement, smart progression, and lasting motivation.</p>
+        <p>Meet the active coaching team supporting members across CrossFit Park Hill classes and programs.</p>
     </div>
 </section>
 
@@ -15,18 +15,43 @@
         {% if trainers %}
             <div class="grid-3">
                 {% for trainer in trainers %}
-                    <article class="card">
-                        <span class="card-badge">{{ trainer.specialty }}</span>
-                        <h3>{{ trainer.full_name }}</h3>
-                        <p>{{ trainer.bio|default:"Dedicated CrossFit coach supporting athletes of all experience levels." }}</p>
-                        <p class="text-muted mt-1">{{ trainer.email }}</p>
+                    <article class="card card-stack">
+                        <div>
+                            <div class="trainer-header">
+                                <span class="trainer-avatar" aria-hidden="true">{{ trainer.full_name|slice:":1"|upper }}</span>
+                                <div>
+                                    <span class="card-badge">{{ trainer.specialty }}</span>
+                                    <h2 class="trainer-name">{{ trainer.full_name }}</h2>
+                                </div>
+                            </div>
+                            <p>{{ trainer.bio|default:"No biography has been published yet." }}</p>
+
+                            {% if trainer.active_classes %}
+                                <div class="program-detail-box mt-2">
+                                    <h3 class="detail-heading">Assigned Classes</h3>
+                                    <ul class="compact-list">
+                                        {% for gym_class in trainer.active_classes %}
+                                            <li>{{ gym_class.title }} ({{ gym_class.day_of_week }}, {{ gym_class.start_time|time:"g:i A" }})</li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="card-footer-actions">
+                            <p class="text-muted compact-note"><strong>Contact:</strong> {{ trainer.email }}</p>
+                        </div>
                     </article>
                 {% endfor %}
             </div>
         {% else %}
             <div class="empty-state">
                 <h3>Coaching Roster Coming Soon</h3>
-                <p>No trainers are published yet. Administrators can add trainer profiles through Django Admin.</p>
+                <p>No active trainer profiles are published yet. Administrators can add trainer records through Django Admin.</p>
+                <div class="btn-row mt-2" style="justify-content: center;">
+                    <a href="{% url 'core:programs' %}" class="btn btn-secondary btn-sm">Fitness Programs</a>
+                    <a href="{% url 'core:contact' %}" class="btn btn-primary btn-sm">Contact Us</a>
+                </div>
             </div>
         {% endif %}
     </div>

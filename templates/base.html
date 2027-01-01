@@ -38,13 +38,16 @@
                         <a href="{% url 'core:about' %}" class="nav-link{% if request.resolver_match.url_name == 'about' and request.resolver_match.app_name == 'core' %} active{% endif %}">About</a>
                     </li>
                     <li>
-                        <a href="{% url 'classes:list' %}" class="nav-link{% if request.resolver_match.app_name == 'classes' %} active{% endif %}">Classes</a>
+                        <a href="{% url 'core:programs' %}" class="nav-link{% if request.resolver_match.url_name == 'programs' and request.resolver_match.app_name == 'core' %} active{% endif %}">Fitness Programs</a>
                     </li>
                     <li>
-                        <a href="{% url 'membership_plans:list' %}" class="nav-link{% if request.resolver_match.app_name == 'membership_plans' %} active{% endif %}">Plans</a>
+                        <a href="{% url 'classes:list' %}" class="nav-link{% if request.resolver_match.app_name == 'classes' %} active{% endif %}">Class Timetable</a>
                     </li>
                     <li>
                         <a href="{% url 'trainers:list' %}" class="nav-link{% if request.resolver_match.app_name == 'trainers' %} active{% endif %}">Trainers</a>
+                    </li>
+                    <li>
+                        <a href="{% url 'membership_plans:list' %}" class="nav-link{% if request.resolver_match.app_name == 'membership_plans' %} active{% endif %}">Membership</a>
                     </li>
                     <li>
                         <a href="{% url 'core:contact' %}" class="nav-link{% if request.resolver_match.url_name == 'contact' and request.resolver_match.app_name == 'core' %} active{% endif %}">Contact</a>
@@ -101,10 +104,11 @@
                 <h3 class="footer-heading">Explore</h3>
                 <ul class="footer-links">
                     <li><a href="{% url 'core:home' %}">Home</a></li>
-                    <li><a href="{% url 'core:about' %}">About Us</a></li>
-                    <li><a href="{% url 'classes:list' %}">Classes</a></li>
-                    <li><a href="{% url 'membership_plans:list' %}">Membership Plans</a></li>
+                    <li><a href="{% url 'core:about' %}">About</a></li>
+                    <li><a href="{% url 'core:programs' %}">Fitness Programs</a></li>
+                    <li><a href="{% url 'classes:list' %}">Class Timetable</a></li>
                     <li><a href="{% url 'trainers:list' %}">Trainers</a></li>
+                    <li><a href="{% url 'membership_plans:list' %}">Membership</a></li>
                 </ul>
             </div>
 
@@ -125,10 +129,11 @@
             </div>
 
             <div class="footer-col">
-                <h3 class="footer-heading">Hours &amp; Location</h3>
-                <p class="footer-meta">Mon–Fri: 5:30 AM – 8:30 PM</p>
-                <p class="footer-meta">Sat: 7:00 AM – 2:00 PM</p>
-                <p class="footer-meta">Sun: Open Gym 9:00 AM – 12:00 PM</p>
+                <h3 class="footer-heading">Contact &amp; Hours</h3>
+                <p class="footer-meta">[Address &mdash; editable placeholder]</p>
+                <p class="footer-meta">[Phone &mdash; editable placeholder]</p>
+                <p class="footer-meta">info@crossfitparkhill.example</p>
+                <p class="footer-meta">[Opening hours &mdash; editable placeholder]</p>
             </div>
         </div>
         <div class="footer-bottom">

@@ -1,12 +1,12 @@
 {% extends 'base.html' %}
 
-{% block title %}Membership Plans | CrossFit Park Hill{% endblock %}
+{% block title %}Membership | CrossFit Park Hill{% endblock %}
 
 {% block content %}
 <section class="page-header">
     <div class="container">
-        <h1>Membership Plans</h1>
-        <p>Simple, transparent options designed to support your training schedule.</p>
+        <h1>Membership</h1>
+        <p>Active membership plans published by CrossFit Park Hill. Contact us if you have questions before joining.</p>
     </div>
 </section>
 
@@ -15,19 +15,28 @@
         {% if plans %}
             <div class="grid-3">
                 {% for plan in plans %}
-                    <article class="card">
-                        <span class="card-badge">{{ plan.duration_days }} Days</span>
-                        <h3>{{ plan.name }}</h3>
-                        <div class="price-tag">${{ plan.price }} <span>/ {{ plan.duration_days }} days</span></div>
-                        <p>{{ plan.description }}</p>
-                        <a href="{% url 'core:contact' %}" class="btn btn-primary btn-sm mt-2">Inquire</a>
+                    <article class="card card-stack">
+                        <div>
+                            <span class="card-badge">{{ plan.duration_days }} Days</span>
+                            <h2>{{ plan.name }}</h2>
+                            <div class="price-tag">${{ plan.price }} <span>/ {{ plan.duration_days }} days</span></div>
+                            <p>{{ plan.description|default:"Plan details are not yet published. Please contact the gym for full information." }}</p>
+                        </div>
+                        <div class="card-footer-actions btn-row">
+                            <a href="{% url 'accounts:register' %}" class="btn btn-primary btn-sm">Join Now</a>
+                            <a href="{% url 'core:contact' %}" class="btn btn-secondary btn-sm">Inquire</a>
+                        </div>
                     </article>
                 {% endfor %}
             </div>
         {% else %}
             <div class="empty-state">
                 <h3>Membership Plans Coming Soon</h3>
-                <p>No plans are published yet. Administrators can add plans through Django Admin.</p>
+                <p>No active membership plans are published yet. Administrators can add plans through Django Admin, or you can contact us for current details.</p>
+                <div class="btn-row mt-2" style="justify-content: center;">
+                    <a href="{% url 'accounts:register' %}" class="btn btn-secondary btn-sm">Create Account</a>
+                    <a href="{% url 'core:contact' %}" class="btn btn-primary btn-sm">Contact Us</a>
+                </div>
             </div>
         {% endif %}
     </div>

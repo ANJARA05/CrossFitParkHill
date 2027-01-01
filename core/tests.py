@@ -1,3 +1,5 @@
+from decimal import Decimal
+import datetime
 import re
 
 from django.conf import settings
@@ -5,6 +7,10 @@ from django.contrib import admin
 from django.contrib.staticfiles import finders
 from django.test import TestCase
 from django.urls import reverse
+
+from classes.models import GymClass
+from membership_plans.models import MembershipPlan
+from trainers.models import Trainer
 
 from .forms import ContactForm
 from .models import ContactMessage
@@ -36,7 +42,7 @@ class CorePagesAndContactTests(TestCase):
         self.assertIsNotNone(finders.find('js/main.js'))
 
     def test_core_pages_render_and_extend_base_template(self):
-        for name in ('core:home', 'core:about', 'core:contact'):
+        for name in ('core:home', 'core:about', 'core:programs', 'core:contact'):
             response = self.client.get(reverse(name))
             self.assertEqual(response.status_code, 200)
             self.assertTemplateUsed(response, 'base.html')
@@ -44,6 +50,78 @@ class CorePagesAndContactTests(TestCase):
             self.assertContains(response, 'js/main.js')
             self.assertContains(response, 'CrossFit')
             self.assertContains(response, 'navToggle')
+
+    def test_navigation_includes_all_seven_public_pages(self):
+        response = self.client.get(reverse('core:home'))
+        self.assertEqual(response.status_code, 200)
+        for label in ('Home', 'About', 'Fitness Programs', 'Class Timetable', 'Trainers', 'Membership', 'Contact'):
+            self.assertContains(response, label)
+        for route in ('core:home', 'core:about', 'core:programs', 'classes:list', 'trainers:list', 'membership_plans:list', 'core:contact'):
+            self.assertContains(response, f'href="{reverse(route)}"')
+
+    def test_home_page_displays_active_previews_and_hides_inactive(self):
+        active_trainer = Trainer.objects.create(full_name='Jordan Coach', specialty='Strength', email='j@example.com')
+        Trainer.objects.create(full_name='Hidden Coach', specialty='Cardio', email='h@example.com', is_active=False)
+        MembershipPlan.objects.create(name='Monthly Active', description='Active plan.', price=Decimal('100.00'))
+        MembershipPlan.objects.create(name='Hidden Plan', description='Inactive.', price=Decimal('50.00'), is_active=False)
+        GymClass.objects.create(
+            title='Active Strength',
+            trainer=active_trainer,
+            day_of_week='Monday',
+            start_time=datetime.time(7, 0),
+        )
+        GymClass.objects.create(
+            title='Inactive Class',
+            day_of_week='Tuesday',
+            start_time=datetime.time(8, 0),
+            is_active=False,
+        )
+
+        res = self.client.get(reverse('core:home'))
+        self.assertEqual(res.status_code, 200)
+        self.assertContains(res, 'Jordan Coach')
+        self.assertNotContains(res, 'Hidden Coach')
+        self.assertContains(res, 'Monthly Active')
+        self.assertNotContains(res, 'Hidden Plan')
+        self.assertContains(res, 'Active Strength')
+        self.assertNotContains(res, 'Inactive Class')
+
+    def test_programs_page_lists_six_programs_and_links_active_records(self):
+        trainer = Trainer.objects.create(full_name='Alex Strength', specialty='Strength Training', email='alex@example.com')
+        Trainer.objects.create(full_name='Inactive Trainer', specialty='Strength', email='inact@example.com', is_active=False)
+        GymClass.objects.create(
+            title='Power Strength Session',
+            trainer=trainer,
+            day_of_week='Wednesday',
+            start_time=datetime.time(18, 0),
+        )
+        GymClass.objects.create(
+            title='Retired Strength Session',
+            day_of_week='Thursday',
+            start_time=datetime.time(18, 0),
+            is_active=False,
+        )
+
+        res = self.client.get(reverse('core:programs'))
+        self.assertEqual(res.status_code, 200)
+        for program_name in (
+            'Strength Training',
+            'Cardio Training',
+            'CrossFit Training',
+            'Personal Training',
+            'Functional Fitness',
+            'Weight Management',
+        ):
+            self.assertContains(res, program_name)
+        self.assertContains(res, 'Alex Strength')
+        self.assertNotContains(res, 'Inactive Trainer')
+        self.assertContains(res, 'Power Strength Session')
+        self.assertNotContains(res, 'Retired Strength Session')
+
+    def test_contact_page_marks_placeholders_clearly(self):
+        res = self.client.get(reverse('core:contact'))
+        self.assertEqual(res.status_code, 200)
+        self.assertContains(res, 'placeholder')
 
     def test_contact_form_valid_submission_saves_message(self):
         response = self.client.post(
@@ -93,11 +171,12 @@ class CorePagesAndContactTests(TestCase):
     def test_all_internal_navigation_links_on_public_pages_work(self):
         href_pattern = re.compile(r'href="(/[^"]*)"')
         checked = set()
-        for route_name in ('core:home', 'core:about', 'core:contact', 'classes:list', 'membership_plans:list', 'trainers:list'):
+        for route_name in ('core:home', 'core:about', 'core:programs', 'core:contact', 'classes:list', 'membership_plans:list', 'trainers:list'):
             page = self.client.get(reverse(route_name))
             self.assertEqual(page.status_code, 200)
-            for href in href_pattern.findall(page.content.decode()):
-                if href.startswith('/static/') or href.startswith('/media/'):
+            for raw_href in href_pattern.findall(page.content.decode()):
+                href = raw_href.split('#', 1)[0]
+                if not href or href.startswith('/static/') or href.startswith('/media/'):
                     continue
                 if href in checked:
                     continue

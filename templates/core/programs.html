@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block title %}Fitness Programs | CrossFit Park Hill{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Fitness Programs</h1>
+        <p>Structured training pathways across strength, conditioning, functional movement, and individualized coaching.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="grid-2">
+            {% for program in programs %}
+                <article class="card card-stack program-card" id="{{ program.slug }}">
+                    <div>
+                        <span class="card-badge">{{ program.category }}</span>
+                        <h2>{{ program.name }}</h2>
+                        <p>{{ program.description }}</p>
+                        <p class="program-meta"><strong>Best suited for:</strong> {{ program.suitable_for }}</p>
+                    </div>
+
+                    <div class="program-links-grid">
+                        <div class="program-detail-box">
+                            <h3 class="detail-heading">Related Trainers</h3>
+                            {% if program.related_trainers %}
+                                <ul class="compact-list">
+                                    {% for trainer in program.related_trainers %}
+                                        <li><strong>{{ trainer.full_name }}</strong> &mdash; {{ trainer.specialty }}</li>
+                                    {% endfor %}
+                                </ul>
+                            {% else %}
+                                <p class="text-muted compact-note">
+                                    {% if has_trainers %}
+                                        No active trainer is currently tagged for this program.
+                                    {% else %}
+                                        Trainer assignments will appear here once active profiles are added.
+                                    {% endif %}
+                                </p>
+                            {% endif %}
+                        </div>
+
+                        <div class="program-detail-box">
+                            <h3 class="detail-heading">Related Classes</h3>
+                            {% if program.related_classes %}
+                                <ul class="compact-list">
+                                    {% for gym_class in program.related_classes %}
+                                        <li>
+                                            <strong>{{ gym_class.title }}</strong>
+                                            ({{ gym_class.day_of_week }}, {{ gym_class.start_time|time:"g:i A" }})
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            {% else %}
+                                <p class="text-muted compact-note">
+                                    {% if has_classes %}
+                                        No active class is currently mapped to this program.
+                                    {% else %}
+                                        Scheduled classes will appear here once published in Django Admin.
+                                    {% endif %}
+                                </p>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="card-footer-actions btn-row">
+                        <a href="{% url 'classes:list' %}" class="btn btn-secondary btn-sm">Class Timetable</a>
+                        <a href="{% url 'core:contact' %}" class="btn btn-primary btn-sm">Inquire</a>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container">
+        <div class="cta-band">
+            <div>
+                <h2>Not Sure Where to Start?</h2>
+                <p>Explore our coaching team and membership options, or send us a message to discuss your fitness goals.</p>
+            </div>
+            <div class="hero-actions">
+                <a href="{% url 'trainers:list' %}" class="btn btn-outline">Meet Trainers</a>
+                <a href="{% url 'membership_plans:list' %}" class="btn btn-primary">View Membership</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

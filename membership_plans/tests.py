@@ -33,3 +33,16 @@ class MembershipPlansTests(TestCase):
 
     def test_plan_registered_in_admin(self):
         self.assertIn(MembershipPlan, admin.site._registry)
+
+    def test_membership_page_hides_inactive_and_shows_ctas(self):
+        MembershipPlan.objects.create(name='Active Tier', description='Full access.', price=Decimal('120.00'), duration_days=30)
+        MembershipPlan.objects.create(name='Archived Tier', description='Not shown.', price=Decimal('80.00'), duration_days=30, is_active=False)
+
+        res = self.client.get(reverse('membership_plans:list'))
+        self.assertEqual(res.status_code, 200)
+        self.assertContains(res, 'Active Tier')
+        self.assertContains(res, '$120.00')
+        self.assertContains(res, '30 Days')
+        self.assertContains(res, reverse('accounts:register'))
+        self.assertContains(res, reverse('core:contact'))
+        self.assertNotContains(res, 'Archived Tier')

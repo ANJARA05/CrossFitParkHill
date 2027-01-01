@@ -1,7 +1,11 @@
+import datetime
+
 from django.contrib import admin
 from django.db import IntegrityError
 from django.test import TestCase
 from django.urls import reverse
+
+from classes.models import GymClass
 
 from .models import Trainer
 
@@ -31,3 +35,17 @@ class TrainersTests(TestCase):
 
     def test_trainer_registered_in_admin(self):
         self.assertIn(Trainer, admin.site._registry)
+
+    def test_trainers_page_hides_inactive_and_lists_active_classes(self):
+        active = Trainer.objects.create(full_name='Sam Coach', specialty='Functional Fitness', email='sam@example.com')
+        Trainer.objects.create(full_name='Inactive Coach', specialty='Cardio', email='off@example.com', is_active=False)
+        GymClass.objects.create(title='Sam Mobility', trainer=active, day_of_week='Monday', start_time=datetime.time(10, 0))
+        GymClass.objects.create(title='Sam Old Class', trainer=active, day_of_week='Tuesday', start_time=datetime.time(10, 0), is_active=False)
+
+        res = self.client.get(reverse('trainers:list'))
+        self.assertEqual(res.status_code, 200)
+        self.assertContains(res, 'Sam Coach')
+        self.assertContains(res, 'Sam Mobility')
+        self.assertNotContains(res, 'Inactive Coach')
+        self.assertNotContains(res, 'Sam Old Class')
+        self.assertContains(res, 'No biography has been published yet.')
